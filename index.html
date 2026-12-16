@@ -14,7 +14,7 @@
 /* VERSÃO DO APP — bumpar a CADA deploy. É por este número que o push (§14) compara.
    §14.2: NUNCA const — scripts clássicos dividem escopo e uma 2ª declaração derruba o arquivo.
    Fonte única: o rodapé "Sobre" lê daqui (config.js.APP_VERSAO aponta para cá). */
-window.APP_VERSION = '1.6.0';
+window.APP_VERSION = '1.6.1';
 
 /* Guarda de HTTPS com exceção de loopback (§3.4) — sem a exceção, testar local é impossível. */
 (function(){
@@ -734,7 +734,7 @@ window.IPVendas = ligar(function (dep) {
       L.push({ key: "oportunidade:" + o.id, tipo: "oportunidade", id: o.id, nome: o.empresa, contato: "", telefone: o.contato || "", contexto: o.obs || "", cliente_id: o.cliente_id,
         fonte: o.origem || "Prospecção", desde: o.criado_em, novo: o.estagio === "A contatar", ganho: o.estagio === "Ganha", etapa: o.estagio, tier: o.tier, valor: Number(o.valor || 0), hist: [] }); });
     const tem = {}; L.forEach(n => { tem[n.key] = n; });
-    D.propostas.forEach(p => { const k = p.origem_tipo + ":" + p.origem_id; if (tem[k]) return;
+    D.propostas.forEach(p => { const k = p.origem_tipo + ":" + p.origem_id; if (tem[k] || p.status === "cancelada" || p.status === "substituida") return;
       const c = (clientes || []).find(x => x.id === (p.cliente_id || p.origem_id));
       tem[k] = { key: k, tipo: p.origem_tipo, id: p.origem_id, nome: c ? c.nome : p.cliente_nome, contato: p.contato, telefone: p.telefone, contexto: p.contexto, cliente_id: p.cliente_id, fonte: "Cliente", desde: p.criado_em, hist: [] };
       L.push(tem[k]); });
@@ -966,7 +966,7 @@ window.IPVendas = ligar(function (dep) {
           esp.length ? [h("h2", { key: 1, className: "vd-h2" }, "Aguardando o cliente (" + esp.length + ")"), h("div", { key: 2, className: "ip-card vd-lista" }, esp.map(linha))] : null)
         : aba === "negocios" ? h("div", null, barra, PASSOS.concat("Em dia").map((nome, i) => { const a = N.filter(acha).filter(n => i === 5 ? n.est.feitos === 5 : n.est.feitos < 5 && (i === 4 ? n.est.feitos === 4 : i === 0 ? n.est.t === "Novo" : i === 1 ? n.est.t === "Em conversa" : i === 2 ? n.est.feitos === 2 && n.est.t !== "Em conversa" : n.est.feitos === 3)); return a.length ? h("section", { key: nome }, h("h2", { className: "vd-h2" }, ["Primeiro contato", "Em conversa", "Proposta em preparo", "Aguardando aceite", "Cobrança", "Em dia"][i] + " (" + a.length + ")"), h("div", { className: "ip-card vd-lista" }, a.map(linha))) : null; }), N.some(acha) ? null : Vazio("Nenhum negócio com essa busca."))
         : aba === "propostas" ? (D.propostas.length ? h("div", { className: "ip-card vd-lista" }, D.propostas.filter(p => p.status !== "substituida").map(p => { const st = { rascunho: ["Rascunho", COR.warn], enviada: p.valida_ate < H ? ["Vencida", COR.warn] : ["Enviada", COR.info], ajuste: ["Pediu ajuste", COR.warn], aceita: ["Aceita", COR.ok], cancelada: ["Cancelada", COR.nada] }[p.status];
-            return h("div", { className: "vd-it", key: p.id }, h("div", { className: "tx" }, h("button", { className: "vd-nome", onClick: () => setSel(p.origem_tipo + ":" + p.origem_id) }, p.cliente_nome), h("small", null, p.numero + ", versão " + p.versao + ". " + (p.mensal > 0 ? money(p.mensal) + " por mês" : money(implFinal(p))))), h("div", { className: "fim" }, Pill({ t: st[0], cor: st[1] }), Btn("Ver documento", () => setModal({ t: "doc", p })))); })) : Vazio("Sua primeira proposta aparece aqui. Abra um negócio e toque em Montar proposta."))
+            return h("div", { className: "vd-it", key: p.id }, h("div", { className: "tx" }, N.some(n => n.key === p.origem_tipo + ":" + p.origem_id) ? h("button", { className: "vd-nome", onClick: () => setSel(p.origem_tipo + ":" + p.origem_id) }, p.cliente_nome) : h("b", null, p.cliente_nome), h("small", null, p.numero + ", versão " + p.versao + ". " + (p.mensal > 0 ? money(p.mensal) + " por mês" : money(implFinal(p))))), h("div", { className: "fim" }, Pill({ t: st[0], cor: st[1] }), Btn("Ver documento", () => setModal({ t: "doc", p })))); })) : Vazio("Sua primeira proposta aparece aqui. Abra um negócio e toque em Montar proposta."))
         : h("div", { className: "vd-col" }, h("div", { className: "ip-card vd-pix" }, h("div", null, h("b", null, "Meu Pix"), h("small", null, D.config.pix_chave ? D.config.pix_chave + (D.config.pix_nome ? ", " + D.config.pix_nome : "") : "Cadastre para ele entrar nas mensagens de cobrança.")), Btn(D.config.pix_chave ? "Trocar" : "Cadastrar", () => setModal({ t: "pix", chave: D.config.pix_chave, nome: D.config.pix_nome }), { p: !D.config.pix_chave })),
           [["Em atraso", atr], ["Vencem nos próximos 31 dias", prox], ["Recebidas", pagas.slice(0, 30)]].map(g => g[1].length ? h("section", { key: g[0] }, h("h2", { className: "vd-h2" }, g[0] + ", " + money(soma(g[1]))), h("div", { className: "ip-card" }, h(Cobrancas, { lista: g[1], mostrarNome: 1, acao: acaoCobr }))) : null), cobr.length ? null : Vazio("As cobranças aparecem depois do primeiro aceite.")));
     }
