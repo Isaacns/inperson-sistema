@@ -14,7 +14,7 @@
 /* VERSÃO DO APP — bumpar a CADA deploy. É por este número que o push (§14) compara.
    §14.2: NUNCA const — scripts clássicos dividem escopo e uma 2ª declaração derruba o arquivo.
    Fonte única: o rodapé "Sobre" lê daqui (config.js.APP_VERSAO aponta para cá). */
-window.APP_VERSION = '1.4.2';
+window.APP_VERSION = '1.6.0';
 
 /* Guarda de HTTPS com exceção de loopback (§3.4) — sem a exceção, testar local é impossível. */
 (function(){
@@ -126,6 +126,16 @@ select.ip-input optgroup{color:#10243a;background:#ffffff}
 .ip-kpi{padding:20px}
 .ip-kpi .v{font-size:33px;font-weight:200;line-height:1;letter-spacing:.5px;background:linear-gradient(135deg,#FAFAFA,#9cc6e4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .ip-kpi .l{color:var(--ip-muted);font-size:12px;margin-top:9px;letter-spacing:.3px}
+.ip-kpi .v{font-variant-numeric:tabular-nums}
+/* Barra de categoria — "enche ao carregar" (§20). Só transform, reduced-motion → estática */
+.ip-catbar{padding:9px 2px}
+.ip-catbar+.ip-catbar{border-top:1px solid var(--glass-brd)}
+.ip-catbar-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+.ip-catbar-top .nm{color:var(--ip-muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ip-catbar-top .vl{font-weight:400;font-size:13.5px;font-variant-numeric:tabular-nums;flex:none}
+.ip-catbar-track{height:7px;border-radius:99px;background:rgba(140,163,190,.16);overflow:hidden}
+.ip-catbar-fill{height:100%;border-radius:99px;transform-origin:left center;transform:scaleX(0);transition:transform .82s cubic-bezier(.2,.8,.2,1);opacity:.85}
+@media (prefers-reduced-motion:reduce){.ip-catbar-fill{transition:none}}
 
 .ip-grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
 .ip-syscard{padding:20px;cursor:pointer;transition:.2s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;gap:11px;min-height:160px}
@@ -519,6 +529,114 @@ select.ip-input optgroup{color:#10243a;background:#ffffff}
 [data-theme="claro"] .ip-lock{background:rgba(210,225,240,.6)}
 [data-theme="claro"] .ip-lock-card{background:#fff}
 
+/* ===== Vendas (assets/vendas.js) ===== */
+.ip-main{min-width:0} /* as abas rolam dentro da tela, sem alargar a página */
+.vd{color:var(--ip-text)}
+.vd h2{font-weight:500;font-size:16px;margin:0 0 12px}
+.vd .ip-eyebrow{display:none}
+.vd-h2{margin:20px 2px 10px!important}
+.vd-col{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.vd-col>.vd-h2{margin:6px 2px -6px!important}
+.vd-duas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.vd-duas.igual{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.vd-btn{min-height:42px;font-size:14px;text-decoration:none;font-weight:500;white-space:nowrap}
+.vd-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.vd-acoes.fim{justify-content:flex-end}
+.vd-voltar{background:none;border:0;color:var(--ip-accent);font:inherit;font-size:14px;min-height:40px;padding:0;margin-bottom:4px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.vd-voltar:hover,.vd-nome:hover{text-decoration:underline}
+.vd-abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px}
+.vd-abas button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid transparent;background:none;color:var(--ip-muted);font:inherit;cursor:pointer;white-space:nowrap}
+.vd-abas button[aria-selected=true]{color:var(--ip-text);background:var(--ip-accent-dim);border-color:var(--glass-brd)}
+.vd-abas i{font-style:normal;font-size:12px;margin-left:8px;padding:1px 7px;border-radius:99px;background:var(--ip-accent);color:#03101f;font-weight:600}
+.vd-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.vd-nums>div{padding:17px 18px;border-left:1px solid var(--glass-brd)}
+.vd-nums>div:first-child{border-left:0}
+.vd-nums b{display:block;font-size:23px;font-weight:400;font-variant-numeric:tabular-nums}
+.vd-nums span{font-size:13px;color:var(--ip-muted)}
+.vd-lista{overflow:hidden}
+.vd-it{display:flex;gap:12px 16px;align-items:center;justify-content:space-between;padding:13px 16px;border-top:1px solid var(--glass-brd)}
+.vd-it:first-child{border-top:0}
+.vd-it:nth-child(even){background:rgba(116,176,216,.05)}
+.vd-it .tx{min-width:0;flex:1}
+.vd-it b,.vd-nome{font-weight:500;font-size:15px}
+.vd-it small,.vd-pix small{display:block;color:var(--ip-muted);font-size:13.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
+.vd-it .fim{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.vd-it .val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vd-nome{background:none;border:0;padding:11px 0;margin:-11px 0;position:relative;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+.vd-pill{display:inline-flex;font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:99px;white-space:nowrap;color:var(--c);border:1px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.vd-trilha{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 18px;padding:0}
+.vd-trilha li{position:relative;text-align:center;font-size:13.5px;color:var(--ip-muted)}
+.vd-trilha li::before{content:"";position:absolute;top:12px;right:50%;width:100%;height:2px;background:var(--ip-border-2)}
+.vd-trilha li:first-child::before{display:none}
+.vd-trilha i{position:relative;display:grid;place-items:center;width:25px;height:25px;margin:0 auto 7px;border-radius:50%;border:2px solid var(--ip-border-2);background:var(--ip-surface);font-style:normal;font-size:13px;font-weight:700}
+.vd-trilha .ok i{background:var(--ip-ok);border-color:var(--ip-ok);color:#04210f}
+.vd-trilha .ok::before,.vd-trilha .aq::before{background:var(--ip-ok)}
+.vd-trilha .aq{color:var(--ip-text);font-weight:500}
+.vd-trilha .aq i{border-color:var(--ip-accent);box-shadow:0 0 0 5px var(--ip-accent-dim)}
+.vd-prox{display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;margin-bottom:16px;border-color:var(--ip-accent)}
+.vd-prox>div:first-child{flex:1 1 280px}
+.vd-prox h2{font-size:19px;margin-bottom:3px}
+.vd-prox p{margin:0;color:var(--ip-muted)}
+.vd-prox .vd-acoes{margin:0}
+.vd-sec,.vd-form,.vd-pix,.vd-pedido,.vd-vazio{padding:18px}
+.vd-sec .vd-it{padding-left:0;padding-right:0;background:none}
+.vd-pedido{border-color:var(--ip-warn);margin-bottom:16px}
+.vd-vazio{color:var(--ip-muted)}
+.vd-pix{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.vd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:14px}
+.vd dt{color:var(--ip-muted)}
+.vd dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.vd .pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.vd-hist{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14px}
+.vd-hist li{border-left:2px solid var(--ip-border-2);padding-left:12px;overflow-wrap:anywhere}
+.vd-hist small{display:block;color:var(--ip-muted);font-size:13px}
+.vd-busca{max-width:380px}
+.vd-campo{margin-bottom:14px;min-width:0}
+.vd-campo label{display:block;font-size:13.5px;color:var(--ip-muted);margin-bottom:6px}
+.vd-campo small{display:block;font-size:13px;color:var(--ip-muted);margin-top:5px}
+.vd-campo .ip-input{min-height:44px;font-family:inherit;font-size:16px}
+.vd-campo textarea{resize:vertical;line-height:1.45}
+.vd-campo select option{background:var(--ip-surface);color:var(--ip-text)}
+.vd-campo input[type=date]{color-scheme:dark}
+[data-theme="claro"] .vd-campo input[type=date]{color-scheme:light}
+.vd-par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.vd-modal{background:var(--ip-surface);max-width:540px}
+.vd-modal.largo{max-width:680px}
+.vd-modal h2{font-size:20px}
+.vd-modal>p{color:var(--ip-muted);margin:0 0 14px}
+.vd-modal .vd-lista{border:1px solid var(--glass-brd);border-radius:12px;margin-bottom:14px}
+.vd-doc{background:#fff;color:#12233a;border-radius:14px;overflow:hidden;font-family:"Century Gothic","Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+.vd-doc header{background:#061a38;color:#fff;padding:22px}
+.vd-doc header img{height:26px;width:auto;margin-bottom:22px;display:block}
+.vd-doc h3{font-size:21px;font-weight:400;margin:0;line-height:1.25;overflow-wrap:anywhere}
+.vd-doc header p{color:#b9d5ea;margin:5px 0 0}
+.vd-doc section{padding:16px 22px;border-top:1px solid #dfe7f0}
+.vd-doc h4{font-size:15px;font-weight:600;color:#061a38;margin:0 0 7px}
+.vd-doc section p{margin:0}
+.vd-doc ul{list-style:none;margin:0;padding:0}
+.vd-doc li,.vd-doc .lin{padding:7px 10px;border-radius:6px;overflow-wrap:anywhere}
+.vd-doc li:nth-child(odd),.vd-doc .lin:nth-child(even){background:#eef4fa}
+.vd-doc .lin{display:flex;justify-content:space-between;gap:12px}
+.vd-doc .lin>span{overflow-wrap:normal}
+.vd-doc .lin b{text-align:right}
+.vd-doc footer{padding:14px 22px;border-top:1px solid #dfe7f0;color:#4b5f78;font-size:12.5px}
+.vd-aviso{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#dff1ff;color:#06203d;border-radius:12px;padding:12px 18px;font-weight:500;z-index:90;visibility:hidden;opacity:0;transition:opacity .2s;max-width:calc(100vw - 32px)}
+.vd-aviso.on{visibility:visible;opacity:1}
+@media (max-width:880px){
+  .vd-duas,.vd-duas.igual{grid-template-columns:minmax(0,1fr)}
+  .vd-nums{grid-template-columns:1fr 1fr}
+  .vd-nums>div{padding:13px 14px}.vd-nums b{font-size:19px}
+  .vd-nums>div:nth-child(3){border-left:0}.vd-nums>div:nth-child(n+3){border-top:1px solid var(--glass-brd)}
+}
+@media (max-width:640px){
+  .vd-it{flex-direction:column;align-items:stretch}
+  .vd-it .fim{justify-content:space-between}
+  .vd-modal .vd-it{flex-direction:row;align-items:center}
+  .vd-prox .vd-acoes{width:100%}.vd-prox .vd-btn{flex:1}
+  .vd-trilha li{font-size:12px}
+  .vd-busca{max-width:none}
+}
+
 </style>
 <script>
 // Configuracao de conexao — Sistema INPERSON
@@ -547,6 +665,318 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
   <div class="ip-auth"><div class="ip-muted">Carregando o Sistema INPERSON...</div></div>
 </div>
 <script>
+/* Vendas INPERSON: lead -> conversa -> proposta -> aceite -> cobrança, numa ficha só.
+   Lê os leads (Gerenciador de Leads) e as oportunidades (Prospecção) onde eles já moram.
+   Grava só pelas funções de INPERSON\vendas\01-vendas.sql. Usado por app.js: IPVendas(dep). */
+/* Mensalidades contratadas em Vendas, para o MRR do Início, Financeiro e Relatórios.
+   O pagamento entra no Financeiro como receita comum; o contrato conta aqui, uma vez só. */
+(function () {
+  const contratos = sb => Promise.all([
+    sb.schema("inperson_leads").from("propostas").select("id,cliente_nome,mensal").eq("status", "aceita"),
+    sb.schema("inperson_leads").from("cobrancas").select("proposta_id,parcela,status").eq("status", "aberta")
+  ]).then(r => r[0].error || r[1].error ? [] : r[0].data.filter(p => Number(p.mensal) > 0 && r[1].data.some(c => c.proposta_id === p.id && c.parcela > 0)), () => []);
+  const chave = s => String(s || "").trim().toLowerCase();
+  // cliente que já tem recorrência lançada à mão conta por ela
+  const mensal = (lista, lancamentos) => lista.filter(p => !lancamentos.some(l => l.tipo === "receita" && l.recorrente && chave(l.cliente) === chave(p.cliente_nome))).reduce((t, p) => t + Number(p.mensal), 0);
+  const ligar = f => Object.assign(f, { contratos, mensal });
+
+window.IPVendas = ligar(function (dep) {
+  "use strict";
+  const { sb, money, topo, planos } = dep;
+  const h = React.createElement, { useState, useEffect, useCallback } = React;
+  const db = () => sb.schema("inperson_leads");
+  const URL_PROPOSTA = window.IP_PROPOSTA_URL || "https://inpersonaltec.com.br/proposta/";
+  const PASSOS = ["Lead", "Conversa", "Proposta", "Aceite", "Cobrança"];
+  const FORMAS = ["Pix", "Boleto", "Cartão", "Transferência", "Dinheiro"];
+  const COR = { ok: "var(--ip-ok)", warn: "var(--ip-warn)", bad: "var(--ip-danger)", info: "var(--ip-accent)", nada: "var(--ip-muted)" };
+
+  const hoje = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Bahia" });
+  const somaDias = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const data = s => s ? s.slice(0, 10).split("-").reverse().join("/") : "";
+  const quando = s => s ? new Date(s).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+  const num = v => { const n = Number(String(v).replace(",", ".")); return isFinite(n) ? n : NaN; };
+  // em centavos inteiros, para dar o mesmo resultado do banco
+  const implFinal = p => Math.round(Math.round(p.implantacao * 100) * (10000 - Math.round(p.desconto_pct * 100)) / 10000) / 100;
+  const duas = n => Number(Number(n).toFixed(6).replace(/^(-?\d+)\.(\d\d)(\d{4})$/, (m, i, c, r) => String((Number(i + c) + (r[0] >= "5" ? 1 : 0)) / 100)));
+  // mesma regra do banco: a data combinada, ou 5 dias depois do aceite, nunca no passado
+  const diaDe = iso => new Date(iso).toLocaleDateString("sv-SE", { timeZone: "America/Bahia" });
+  const primeiroVenc = p => [p.vence_em, somaDias(diaDe(p.aceita_em), 5), hoje()].sort().pop();
+  const REGRA_VENC = ", ou 5 dias depois do aceite, se for mais tarde. ";
+  const primeiro = s => (s || "").trim().split(/\s+/)[0] || "";
+  const soma = a => a.reduce((t, x) => t + Number(x.valor || 0), 0);
+  const fone = s => { const d = String(s || "").replace(/\D/g, ""); if (d.length === 10 || d.length === 11) return "55" + d; return d.length === 12 || d.length === 13 ? d : ""; };
+  const zap = (tel, txt) => "https://wa.me/" + tel + "?text=" + encodeURIComponent(txt);
+  const ERROS = [[/JWT|token is expired/i, "Sua sessão terminou. Entre de novo."], [/fetch|network/i, "Sem conexão. Tente de novo em instantes."]];
+  const msgErro = e => { const t = (e && e.message) || String(e); const a = ERROS.find(x => x[0].test(t)); return a ? a[1] : t.charAt(0).toUpperCase() + t.slice(1); };
+  const rpc = async (fn, args) => { const r = await db().rpc(fn, args); if (r.error) throw r.error; return r.data; };
+
+  /* ---------- dados ---------- */
+  async function carregarTudo() {
+    const r = await Promise.all([
+      db().from("leads").select("id,dados").is("excluido_em", null),
+      db().from("propostas").select("*").order("criado_em", { ascending: false }),
+      db().from("cobrancas").select("*").order("vence_em", { ascending: true }),
+      db().from("vendas_eventos").select("proposta_id,texto,em").order("em", { ascending: false }).limit(400),
+      db().from("vendas_config").select("*").maybeSingle(),
+      db().rpc("cobrancas_sem_receita", {})
+    ]);
+    const e = r.find(x => x.error); if (e) throw e.error;
+    if (!r[4].data) throw new Error("Seu usuário ainda não tem acesso a Vendas.");
+    return { leads: r[0].data, propostas: r[1].data, cobrancas: r[2].data.map(c => Object.assign({}, c, { sem: (r[5].data || []).includes(c.id) })), eventos: r[3].data, config: r[4].data };
+  }
+
+  function montar(D, oportunidades, clientes) {
+    const L = [];
+    D.leads.forEach(l => { const d = l.dados || {}; if (d.etapa === "Descartado") return;
+      L.push({ key: "lead:" + l.id, tipo: "lead", id: l.id, nome: d.empresa || d.nome || "Lead sem nome", contato: d.nome || "", telefone: d.telefone || "", contexto: typeof d.interesse === "string" ? d.interesse : "",
+        fonte: d.canal || d.origem || "Leads", desde: d.criado, novo: d.etapa === "Novo" || !d.etapa, ganho: d.etapa === "Cliente", etapa: d.etapa, hist: Array.isArray(d.historico) ? d.historico : [] }); });
+    (oportunidades || []).forEach(o => { if (o.estagio === "Perdida") return;
+      L.push({ key: "oportunidade:" + o.id, tipo: "oportunidade", id: o.id, nome: o.empresa, contato: "", telefone: o.contato || "", contexto: o.obs || "", cliente_id: o.cliente_id,
+        fonte: o.origem || "Prospecção", desde: o.criado_em, novo: o.estagio === "A contatar", ganho: o.estagio === "Ganha", etapa: o.estagio, tier: o.tier, valor: Number(o.valor || 0), hist: [] }); });
+    const tem = {}; L.forEach(n => { tem[n.key] = n; });
+    D.propostas.forEach(p => { const k = p.origem_tipo + ":" + p.origem_id; if (tem[k]) return;
+      const c = (clientes || []).find(x => x.id === (p.cliente_id || p.origem_id));
+      tem[k] = { key: k, tipo: p.origem_tipo, id: p.origem_id, nome: c ? c.nome : p.cliente_nome, contato: p.contato, telefone: p.telefone, contexto: p.contexto, cliente_id: p.cliente_id, fonte: "Cliente", desde: p.criado_em, hist: [] };
+      L.push(tem[k]); });
+    L.forEach(n => {
+      n.props = D.propostas.filter(p => p.origem_tipo === n.tipo && p.origem_id === n.id);
+      const vivas = n.props.filter(p => p.status !== "cancelada" && p.status !== "substituida");
+      // a que pede ação vem antes da mais nova: aceite sem cobrança, depois pedido de ajuste ainda sem resposta
+      n.prop = vivas.find(p => p.status === "aceita" && !D.cobrancas.some(c => c.proposta_id === p.id))
+        || vivas.find(p => p.status === "ajuste" && !vivas.some(q => q.numero === p.numero && q.versao > p.versao)) || vivas[0] || null;
+      const ids = n.props.map(p => p.id);
+      n.cobr = D.cobrancas.filter(c => ids.includes(c.proposta_id) && c.status !== "cancelada");
+      n.eventos = D.eventos.filter(e => ids.includes(e.proposta_id)).map(e => ({ texto: e.texto, quando: e.em }))
+        .concat(n.hist).sort((a, b) => String(b.quando).localeCompare(String(a.quando)));
+      n.est = estado(n);
+    });
+    return L;
+  }
+
+  /* feitos = quantos passos da trilha terminaram; ordem = prioridade em "Depende de você" (9 = aguardando, 10 = em dia) */
+  function estado(n) {
+    const p = n.prop, H = hoje(), atr = n.cobr.find(c => c.status === "aberta" && c.vence_em < H), ab = n.cobr.find(c => c.status === "aberta");
+    if (p && p.status === "aceita" && !n.props.some(q => q.id === p.id && n.cobr.some(c => c.proposta_id === q.id)))
+      return { t: "Aceita", cor: COR.ok, feitos: 4, ordem: 1, h: "Gerar a cobrança", d: p.aceita_por + " aceitou em " + quando(p.aceita_em) + "." };
+    const sem = n.cobr.find(c => c.sem);
+    if (sem) return { t: "Conferir receita", cor: COR.warn, feitos: 4, ordem: 3, cob: sem, h: "Lançar a receita de novo", d: sem.descricao + ", " + money(sem.valor) + ", está paga, e a receita saiu do Financeiro." };
+    if (atr) return { t: "Em atraso", cor: COR.bad, feitos: 4, ordem: 0, cob: atr, h: "Lembrar do pagamento", d: atr.descricao + ", " + money(atr.valor) + ", venceu em " + data(atr.vence_em) + "." };
+    if (p && p.status === "ajuste") return { t: "Pediu ajuste", cor: COR.warn, feitos: 2, ordem: 2, h: "Responder ao pedido de ajuste", d: "“" + p.ajuste_texto + "”" };
+    if (p && p.status === "rascunho") return { t: "Rascunho", cor: COR.warn, feitos: 2, ordem: 4, h: "Terminar a proposta", d: p.numero + " está salva." };
+    if (p && p.status === "enviada") return p.valida_ate < H
+      ? { t: "Proposta vencida", cor: COR.warn, feitos: 2, ordem: 3, h: "Renovar a proposta", d: p.numero + " valia até " + data(p.valida_ate) + "." }
+      : { t: "Proposta enviada", cor: COR.info, feitos: 3, ordem: 9, h: "Aguardar a resposta", d: (p.vista_em ? "Aberta em " + quando(p.vista_em) + ". " : "O cliente ainda vai abrir o link. ") + "Vale até " + data(p.valida_ate) + "." };
+    if (ab) return ab.vence_em <= somaDias(H, 7)
+      ? { t: "Vence em breve", cor: COR.warn, feitos: 4, ordem: 3, cob: ab, h: "Enviar a cobrança", d: ab.descricao + ", " + money(ab.valor) + ", vence em " + data(ab.vence_em) + "." }
+      : { t: "Em dia", cor: COR.ok, feitos: 5, ordem: 10, cob: ab, h: "Tudo em dia", d: "Próxima: " + ab.descricao.toLowerCase() + ", " + money(ab.valor) + ", em " + data(ab.vence_em) + "." };
+    if (n.cobr.length) return { t: "Contrato pago", cor: COR.ok, feitos: 5, ordem: 10, h: "Todas as cobranças foram pagas", d: "Uma nova proposta renova o contrato." };
+    if (n.ganho) return { t: "Cliente", cor: COR.ok, feitos: 5, ordem: 10, h: "Cliente fechado fora desta tela", d: "Crie uma proposta para controlar as cobranças por aqui." };
+    if (n.novo) return { t: "Novo", cor: COR.info, feitos: 1, ordem: 2, h: "Fazer o primeiro contato", d: "Chegou por " + n.fonte + (n.desde ? " em " + data(n.desde) : "") + "." };
+    return { t: "Em conversa", cor: COR.info, feitos: 2, ordem: 5, h: "Montar a proposta", d: "Os dados já entram preenchidos." };
+  }
+
+  /* ---------- peças ---------- */
+  const Btn = (txt, on, o) => h("button", Object.assign({ key: txt, type: "button", className: "ip-btn vd-btn" + (o && o.p ? "" : " ghost"), onClick: on }, o && o.d ? { disabled: true } : null), txt);
+  const Pill = e => h("span", { className: "vd-pill", style: { "--c": e.cor } }, e.t);
+  const Campo = (id, rot, el, dica) => h("div", { className: "vd-campo", key: id }, h("label", { htmlFor: id }, rot), React.cloneElement(el, { id, className: "ip-input" }), dica ? h("small", null, dica) : null);
+  const Vazio = t => h("div", { className: "ip-card vd-vazio" }, t);
+  // fora da tela animada: dentro dela, "fixed" acompanha o conteúdo e a janela some em página longa
+  const noCorpo = el => ReactDOM.createPortal(h("div", { className: "vd" }, el), document.body);
+  function Modal(props) {
+    useEffect(() => { const f = e => { if (e.key === "Escape") props.fechar(); }; window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); }, []);
+    return noCorpo(h("div", { className: "ip-modal-bg" }, h("div", { className: "ip-card ip-modal vd-modal" + (props.largo ? " largo" : ""), role: "dialog", "aria-modal": true, "aria-label": props.titulo }, h("h2", null, props.titulo), props.children)));
+  }
+
+  function Documento({ p }) {
+    const impl = implFinal(p);
+    const linhas = [];
+    if (p.implantacao > 0) linhas.push(["Implantação", impl > 0 ? money(impl) + (p.desconto_pct > 0 ? " (" + String(p.desconto_pct).replace(".", ",") + "% de desconto)" : "") : "Cortesia (isento)"]);
+    if (p.mensal > 0) linhas.push(["Mensalidade", money(p.mensal)], ["Contrato", p.meses + (p.meses === 1 ? " mês" : " meses")]);
+    linhas.push(["Total", money(impl + p.mensal * p.meses)]);
+    return h("article", { className: "vd-doc" },
+      h("header", null, dep.logo(), h("h3", null, "Proposta para " + (p.cliente_nome || "o cliente")), h("p", null, (p.numero ? p.numero + ", versão " + p.versao + ". " : "") + "Válida até " + data(p.valida_ate))),
+      p.contexto ? h("section", null, h("h4", null, "O que você nos contou"), h("p", { className: "pre" }, p.contexto)) : null,
+      h("section", null, h("h4", null, p.titulo || "Serviço"), h("ul", null, p.itens.map((t, i) => h("li", { key: i }, t)))),
+      h("section", null, h("h4", null, "Investimento"), linhas.map(l => h("div", { key: l[0], className: "lin" }, h("span", null, l[0]), h("b", null, l[1])))),
+      h("footer", null, "Primeiro vencimento em " + data(p.vence_em) + REGRA_VENC + "INPERSON Soluções em Tecnologia, CNPJ 30.715.367/0001-52."));
+  }
+
+  function Editor({ neg, base, revisar, voltar, salvo }) {
+    const H = hoje(), pl0 = planos.find(x => x.nome.endsWith(neg.tier || "Pro")) || planos[1];
+    const [f, setF] = useState(() => base ? { cliente_nome: base.cliente_nome, contato: base.contato, telefone: base.telefone, contexto: base.contexto, titulo: base.titulo, itens: base.itens.join("\n"),
+        implantacao: String(base.implantacao), desconto_pct: String(base.desconto_pct), mensal: String(base.mensal), meses: String(base.meses),
+        vence_em: base.vence_em < H ? somaDias(H, 5) : base.vence_em, valida_ate: base.valida_ate < H ? somaDias(H, 15) : base.valida_ate }
+      : { cliente_nome: neg.nome, contato: neg.contato, telefone: neg.telefone, contexto: neg.contexto, titulo: pl0.nome, itens: pl0.itens.join("\n"),
+        implantacao: "", desconto_pct: "0", mensal: String(neg.valor || pl0.preco), meses: "12", vence_em: somaDias(H, 5), valida_ate: somaDias(H, 15) });
+    const [ocup, setOcup] = useState(false), [erro, setErro] = useState("");
+    const set = k => e => { const v = e.target.value; setErro(""); setF(x => Object.assign({}, x, { [k]: v })); };
+    const p = { numero: base && base.numero, versao: revisar ? base.versao + 1 : base && base.versao, cliente_nome: f.cliente_nome.trim(), contato: f.contato.trim(), telefone: f.telefone.trim(), contexto: f.contexto.trim(), titulo: f.titulo.trim(),
+      itens: f.itens.split("\n").map(s => s.trim()).filter(Boolean), implantacao: duas(num(f.implantacao || 0)), desconto_pct: duas(num(f.desconto_pct || 0)), mensal: duas(num(f.mensal || 0)), meses: num(f.mensal || 0) > 0 ? num(f.meses) : 0, vence_em: f.vence_em, valida_ate: f.valida_ate };
+    const usarPlano = e => { const x = planos.find(q => q.id === e.target.value); if (x) setF(v => Object.assign({}, v, { titulo: x.nome, itens: x.itens.join("\n"), mensal: String(x.preco) })); };
+    const problema = () => !p.cliente_nome ? "Informe o nome do cliente." : !p.titulo ? "Dê um título ao serviço." : !p.itens.length ? "Escreva pelo menos um item incluído."
+      : !(p.implantacao >= 0) ? "Confira o valor da implantação." : !(p.desconto_pct >= 0 && p.desconto_pct <= 100) ? "O desconto vai de 0 a 100%." : !(p.mensal >= 0) ? "Confira a mensalidade."
+      : implFinal(p) + p.mensal <= 0 ? "Informe a implantação ou a mensalidade." : p.mensal > 0 && !(Number.isInteger(p.meses) && p.meses >= 1 && p.meses <= 60) ? "O contrato vai de 1 a 60 meses."
+      : !p.vence_em || p.vence_em < H ? "Escolha um vencimento de hoje em diante." : !p.valida_ate || p.valida_ate < H ? "Escolha uma validade de hoje em diante." : "";
+    async function gravar(enviar) {
+      const e = problema(); if (e) { setErro(e); return; }
+      setOcup(true);
+      try {
+        const corpo = Object.assign({}, p, revisar ? { revisar: base.id } : base ? { id: base.id } : { origem_tipo: neg.tipo, origem_id: neg.id });
+        const id = await rpc("proposta_salvar", { p: corpo });
+        if (enviar) await rpc("proposta_enviar", { p_id: id });
+        await salvo(enviar ? id : null);
+      } catch (x) { setErro(msgErro(x)); setOcup(false); }
+    }
+    const visivel = Object.assign({}, p, { implantacao: p.implantacao >= 0 ? p.implantacao : 0, desconto_pct: p.desconto_pct >= 0 && p.desconto_pct <= 100 ? p.desconto_pct : 0, mensal: p.mensal >= 0 ? p.mensal : 0, meses: p.meses > 0 ? p.meses : 0 });
+    const I = (k, o) => h("input", Object.assign({ value: f[k], onChange: set(k) }, o)), moeda = { type: "number", inputMode: "decimal", min: 0, step: "0.01" };
+    return h("div", null,
+      h("button", { className: "vd-voltar", onClick: voltar }, "← Voltar para a ficha"),
+      topo("VENDAS", revisar ? "Nova versão da proposta" : base ? "Editar proposta" : "Nova proposta", "O documento muda enquanto você preenche."),
+      base && base.status === "ajuste" ? h("div", { className: "ip-card vd-pedido" }, "Pedido do cliente: “" + base.ajuste_texto + "”") : null,
+      h("div", { className: "vd-duas igual" },
+        h("div", { className: "ip-card vd-form" },
+          Campo("vd-plano", "Preencher com um plano", h("select", { defaultValue: "", onChange: usarPlano }, h("option", { value: "" }, "Manter o que está escrito"), planos.map(x => h("option", { key: x.id, value: x.id }, x.nome + ", " + money(x.preco))))),
+          Campo("vd-nome", "Cliente", I("cliente_nome", { maxLength: 200 })),
+          h("div", { className: "vd-par" }, Campo("vd-cont", "Quem decide", I("contato", { maxLength: 200 })), Campo("vd-tel", "WhatsApp", I("telefone", { inputMode: "tel", maxLength: 40 }))),
+          Campo("vd-ctx", "O que o cliente contou", h("textarea", { rows: 3, maxLength: 4000, value: f.contexto, onChange: set("contexto") }), "Aparece no começo da proposta. Escreva só o que o cliente pode ler."),
+          Campo("vd-tit", "Serviço", I("titulo", { maxLength: 200 })),
+          Campo("vd-itens", "O que está incluído, um por linha", h("textarea", { rows: 7, value: f.itens, onChange: set("itens") })),
+          h("div", { className: "vd-par" }, Campo("vd-impl", "Implantação (R$)", I("implantacao", moeda)), Campo("vd-desc", "Desconto na implantação (%)", I("desconto_pct", Object.assign({}, moeda, { max: 100 })))),
+          h("div", { className: "vd-par" }, Campo("vd-mes", "Mensalidade (R$)", I("mensal", moeda)), Campo("vd-meses", "Meses de contrato", I("meses", { type: "number", inputMode: "numeric", min: 1, max: 60 }))),
+          h("div", { className: "vd-par" }, Campo("vd-venc", "Primeiro vencimento", I("vence_em", { type: "date", min: H })), Campo("vd-val", "Proposta vale até", I("valida_ate", { type: "date", min: H }))),
+          erro ? h("div", { className: "ip-msg err", role: "alert" }, erro) : null,
+          h("div", { className: "vd-acoes" }, Btn(ocup ? "Salvando…" : "Salvar e gerar link", () => gravar(true), { p: 1, d: ocup }), Btn("Salvar rascunho", () => gravar(false), { d: ocup }))),
+        h(Documento, { p: visivel })));
+  }
+
+  function Cobrancas({ lista, mostrarNome, acao }) {
+    const H = hoje();
+    return h("div", { className: "vd-lista" }, lista.map(c => {
+      const atr = c.status === "aberta" && c.vence_em < H;
+      return h("div", { className: "vd-it", key: c.id },
+        h("div", { className: "tx" }, mostrarNome ? h("button", { className: "vd-nome", onClick: () => acao("ficha", c) }, c.nome) : h("b", null, c.descricao),
+          h("small", null, (mostrarNome ? c.descricao + ". " : "") + (c.status === "paga" ? "Paga em " + data(c.pago_em) + ", " + c.forma + (c.sem ? ". Receita fora do Financeiro" : "") : c.status === "cancelada" ? "Cancelada" : "Vence em " + data(c.vence_em)) + (c.lembrete_em && c.status === "aberta" ? ". Mensagem aberta em " + quando(c.lembrete_em) : ""))),
+        h("div", { className: "fim" }, h("b", { className: "val", style: atr ? { color: COR.bad } : null }, money(c.valor)),
+          c.status === "aberta" ? [Btn("Cobrar", () => acao("cobrar", c)), Btn("Recebi", () => acao("receber", c), { p: atr })] : c.status === "paga" ? Btn("Desfazer", () => acao("desfazer", c)) : null));
+    }));
+  }
+
+  /* ---------- tela ---------- */
+  return function Vendas(props) {
+    const [D, setD] = useState(null), [erro, setErro] = useState(""), [aba, setAba] = useState("hoje"), [sel, setSel] = useState(() => { const k = window.IP_VENDER || null; window.IP_VENDER = null; return k; });
+    const [ed, setEd] = useState(null), [modal, setModal] = useState(null), [ocup, setOcup] = useState(false), [busca, setBusca] = useState(""), [tudo, setTudo] = useState(false), [aviso, setAviso] = useState("");
+    const ler = useCallback(() => carregarTudo().then(d => { setD(d); setErro(""); return d; }).catch(e => { setErro(msgErro(e)); }), []);
+    useEffect(() => { ler(); const f = () => { if (document.visibilityState === "visible") ler(); }; document.addEventListener("visibilitychange", f); return () => document.removeEventListener("visibilitychange", f); }, [ler]);
+    useEffect(() => { window.scrollTo(0, 0); }, [aba, sel, ed]);
+    useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(""), 3500); return () => clearTimeout(t); }, [aviso]);
+
+    if (!D) return h("div", { className: "ip-view" }, topo("COMERCIAL", "Vendas", "Do lead à cobrança, numa ficha só."), erro ? h("div", { className: "ip-card vd-vazio" }, h("p", null, erro), Btn("Tentar de novo", ler, { p: 1 })) : h("p", { className: "ip-muted" }, "Carregando…"));
+
+    const H = hoje(), N = montar(D, props.oportunidades, props.clientes), neg = N.find(n => n.key === sel);
+    const donoDe = c => N.find(n => n.props.some(p => p.id === c.proposta_id));
+    const cobr = D.cobrancas.map(c => { const n = donoDe(c); return Object.assign({}, c, { nome: n ? n.nome : "Cliente", key: n && n.key }); });
+    const atualizar = async txt => { await ler(); props.reload(); setModal(null); setOcup(false); if (txt) setAviso(txt); };
+    const fazer = async (fn, txt) => { setOcup(true); setErro(""); try { await fn(); await atualizar(txt); } catch (e) { setOcup(false); setModal(m => Object.assign({}, m || { t: "erro" }, { erro: msgErro(e) })); } };
+
+    async function contatar(n) {
+      if (n.tipo === "oportunidade") { const r = await sb.from("oportunidades").update({ estagio: "Conversa", atualizado_em: new Date().toISOString() }).eq("id", n.id); if (r.error) throw r.error; return; }
+      const r = await db().from("leads").select("dados,atualizado_em").eq("id", n.id).single(); if (r.error) throw r.error;
+      const d = Object.assign({}, r.data.dados), q = new Date().toISOString();
+      d.etapa = "Em contato"; d.ultimoContato = q; if (!d.primeiraResposta) d.primeiraResposta = q;
+      d.historico = [{ quando: q, texto: "Primeiro contato registrado em Vendas" }].concat(Array.isArray(d.historico) ? d.historico : []);
+      const w = await db().from("leads").update({ dados: d }).eq("id", n.id).eq("atualizado_em", r.data.atualizado_em).select("id");
+      if (w.error) throw w.error; if (!w.data.length) throw new Error("O lead mudou em outro aparelho. Tente de novo.");
+    }
+    const msgProposta = (n, p) => "Oi" + (n.contato ? ", " + primeiro(n.contato) : "") + "! Sua proposta da INPERSON está pronta. Você lê e responde por este link: " + URL_PROPOSTA + "#" + p.token + " Ela vale até " + data(p.valida_ate) + ".";
+    const msgCobr = (n, c, link) => { const p = D.propostas.find(x => x.id === c.proposta_id), cf = D.config, atr = c.vence_em < H;
+      return "Oi" + (n && n.contato ? ", " + primeiro(n.contato) : "") + "! A cobrança “" + c.descricao + "” da INPERSON, de " + money(c.valor) + ", " + (atr ? "venceu" : "vence") + " em " + data(c.vence_em) + "."
+        + (link ? " Pague por aqui: " + link : cf.pix_chave ? " Pix: " + cf.pix_chave + (cf.pix_nome ? " (" + cf.pix_nome + ")" : "") + "." : "") + (p && p.token ? " Todas as suas cobranças: " + URL_PROPOSTA + "#" + p.token : "") + (atr ? " Se já pagou, pode desconsiderar." : ""); };
+
+    const acaoCobr = (t, c) => t === "ficha" ? setSel(c.key) : setModal({ t, c, link: c.link || "", data: c.pago_em || H, forma: c.forma || "Pix" });
+    const acoes = n => { const e = n.est, p = n.prop, b = [];
+      if (e.t === "Novo") { const tel = fone(n.telefone); if (tel) b.push(h("a", { key: "z", className: "ip-btn vd-btn", target: "_blank", rel: "noopener", href: zap(tel, "Oi" + (n.contato ? ", " + primeiro(n.contato) : "") + "! Aqui é o Isaac, da INPERSON. Podemos conversar sobre a tecnologia da sua empresa?") }, "Abrir WhatsApp"));
+        b.push(Btn("Já falei", () => fazer(() => contatar(n), "Contato registrado."), { p: !tel, d: ocup })); }
+      else if (e.t === "Aceita") b.push(Btn("Gerar cobranças", () => { const igual = props.clientes.find(c => c.nome.trim().toLowerCase() === p.cliente_nome.trim().toLowerCase()); setModal({ t: "gerar", n, cli: p.cliente_id || (igual && igual.id) || "" }); }, { p: 1 }));
+      else if (e.cob && e.cob.sem) b.push(Btn("Lançar de novo", () => acaoCobr("receber", e.cob), { p: 1 }), Btn("Desfazer pagamento", () => acaoCobr("desfazer", e.cob)));
+      else if (e.cob && e.ordem < 10) b.push(Btn("Cobrar", () => acaoCobr("cobrar", e.cob), { p: 1 }), Btn("Recebi", () => acaoCobr("receber", e.cob)));
+      else if (p && p.status === "rascunho") b.push(Btn("Continuar proposta", () => { setSel(n.key); setEd({ base: p }); }, { p: 1 }));
+      else if (p && (p.status === "ajuste" || e.t === "Proposta vencida")) b.push(Btn("Criar nova versão", () => { setSel(n.key); setEd({ base: p, revisar: true }); }, { p: 1 }));
+      else if (p && p.status === "enviada") b.push(Btn("Enviar link", () => setModal({ t: "link", n, p }), { p: 1 }));
+      else b.push(Btn(e.ordem < 9 ? "Montar proposta" : "Nova proposta", () => { setSel(n.key); setEd({}); }, { p: e.ordem < 9 }));
+      return b; };
+    const linha = n => h("div", { className: "vd-it", key: n.key }, h("div", { className: "tx" }, h("button", { className: "vd-nome", onClick: () => setSel(n.key) }, n.nome), h("small", null, n.est.h + ". " + n.est.d)), h("div", { className: "fim" }, Pill(n.est), acoes(n)[0]));
+
+    /* ---------- janelas ---------- */
+    const fechar = () => { if (!ocup) setModal(null); }, M = modal, set = k => e => { const v = e.target.value; setModal(m => Object.assign({}, m, { [k]: v, erro: "" })); };
+    const rodape = (txt, fn, o) => [M.erro ? h("div", { key: "e", className: "ip-msg err", role: "alert" }, M.erro) : null, h("div", { key: "r", className: "vd-acoes fim" }, Btn(o && o.sair || "Cancelar", fechar, { d: ocup }), txt ? Btn(ocup ? "Aguarde…" : txt, fn, { p: 1, d: ocup }) : null)];
+    const copiar = t => navigator.clipboard.writeText(t).then(() => setAviso("Link copiado."), () => setAviso("Selecione o link e copie."));
+    function janela() {
+      if (!M) return null;
+      if (M.t === "erro") return h(Modal, { titulo: "Algo precisa de atenção", fechar }, rodape(null, null, { sair: "Fechar" }));
+      if (M.t === "link") { const txt = msgProposta(M.n, M.p), tel = fone(M.p.telefone || M.n.telefone), url = URL_PROPOSTA + "#" + M.p.token;
+        return h(Modal, { titulo: "Enviar a proposta", fechar }, h("p", null, "O cliente lê, aceita ou pede ajuste pelo link, sem criar conta."), Campo("vd-url", "Link da proposta", h("input", { readOnly: true, value: url, onFocus: e => e.target.select() })),
+          h("div", { className: "vd-acoes" }, h("a", { className: "ip-btn vd-btn", target: "_blank", rel: "noopener", href: tel ? zap(tel, txt) : "https://wa.me/?text=" + encodeURIComponent(txt) }, "Abrir WhatsApp"), Btn("Copiar link", () => copiar(url)), Btn("Registrar aceite", () => setModal({ t: "aceite", p: M.p, nome: M.p.contato || "" })), Btn("Fechar", fechar))); }
+      if (M.t === "aceite") return h(Modal, { titulo: "Registrar aceite", fechar }, h("p", null, "Use quando o cliente aceitou por outro caminho, como uma ligação. O histórico mostra que foi você quem registrou."), Campo("vd-quem", "Quem aceitou", h("input", { value: M.nome, onChange: set("nome"), maxLength: 200 })), rodape("Registrar aceite", () => fazer(() => rpc("proposta_registrar_aceite", { p_id: M.p.id, p_nome: M.nome }), "Aceite registrado.")));
+      if (M.t === "gerar") { const p = M.n.prop, impl = implFinal(p);
+        return h(Modal, { titulo: "Gerar cobranças", fechar }, h("p", null, p.numero + ", aceita por " + p.aceita_por + "."),
+          h("div", { className: "vd-lista" }, impl > 0 ? h("div", { className: "vd-it" }, h("div", { className: "tx" }, h("b", null, "Implantação"), h("small", null, "Vence em " + data(primeiroVenc(p)))), h("b", { className: "val" }, money(impl))) : null, p.mensal > 0 ? h("div", { className: "vd-it" }, h("div", { className: "tx" }, h("b", null, p.meses + " mensalidades"), h("small", null, impl > 0 ? "A primeira, um mês depois da implantação" : "A primeira em " + data(primeiroVenc(p)))), h("b", { className: "val" }, money(p.mensal))) : null),
+          Campo("vd-cli", "Cadastro do cliente", h("select", { value: M.cli, onChange: set("cli") }, h("option", { value: "" }, "Criar cliente novo: " + p.cliente_nome), props.clientes.map(c => h("option", { key: c.id, value: c.id }, "Usar " + c.nome))), "Nada é enviado ao cliente agora. Você escolhe quando cobrar."),
+          rodape("Gerar cobranças", () => fazer(() => rpc("cobrancas_gerar", { p_id: p.id, p_cliente: M.cli || null }), "Cobranças geradas."))); }
+      if (M.t === "receber") return h(Modal, { titulo: "Registrar pagamento", fechar }, h("p", null, M.c.descricao + ", " + money(M.c.valor) + ". A receita entra no Financeiro."), h("div", { className: "vd-par" }, Campo("vd-dt", "Data do pagamento", h("input", { type: "date", max: H, value: M.data, onChange: set("data") })), Campo("vd-fo", "Forma", h("select", { value: M.forma, onChange: set("forma") }, FORMAS.map(x => h("option", { key: x }, x))))), rodape("Confirmar pagamento", () => fazer(() => rpc("cobranca_receber", { p_id: M.c.id, p_data: M.data || null, p_forma: M.forma }), "Pagamento registrado no Financeiro.")));
+      if (M.t === "desfazer") return h(Modal, { titulo: "Desfazer pagamento", fechar }, h("p", null, M.c.descricao + " volta a ficar em aberto, e a receita de " + money(M.c.valor) + " sai do Financeiro."), rodape("Desfazer pagamento", () => fazer(() => rpc("cobranca_desfazer", { p_id: M.c.id }), "Pagamento desfeito.")));
+      if (M.t === "cobrar") { const n = donoDe(M.c), tel = fone(n && n.telefone), link = M.link.trim(), bom = !link || /^https:\/\/[^\s<>"']{4,}$/.test(link), txt = msgCobr(n, M.c, bom ? link : "");
+        const ir = () => fazer(async () => { if (link !== (M.c.link || "")) await rpc("cobranca_link", { p_id: M.c.id, p_link: link }); await rpc("cobranca_lembrete", { p_id: M.c.id }); }, "Mensagem aberta no WhatsApp.");
+        return h(Modal, { titulo: "Cobrar pelo WhatsApp", fechar }, Campo("vd-lk", "Link de pagamento, se tiver", h("input", { type: "url", value: M.link, onChange: set("link"), placeholder: "https://" }), bom ? "Sem link, a mensagem leva o seu Pix." : "O link precisa começar com https://"),
+          !link && !D.config.pix_chave ? h("div", { className: "ip-msg err" }, "Cadastre seu Pix na aba Cobranças para ele entrar na mensagem.") : null, Campo("vd-prev", "Mensagem", h("textarea", { rows: 6, readOnly: true, value: txt })),
+          M.erro ? h("div", { className: "ip-msg err", role: "alert" }, M.erro) : null, h("div", { className: "vd-acoes fim" }, Btn("Cancelar", fechar, { d: ocup }), bom && !ocup ? h("a", { className: "ip-btn vd-btn", target: "_blank", rel: "noopener", onClick: ir, href: tel ? zap(tel, txt) : "https://wa.me/?text=" + encodeURIComponent(txt) }, "Abrir WhatsApp") : null)); }
+      if (M.t === "pix") return h(Modal, { titulo: "Meu Pix", fechar }, h("p", null, "Aparece na mensagem de cobrança e na página do cliente."), Campo("vd-px", "Chave Pix", h("input", { value: M.chave, onChange: set("chave"), maxLength: 140 })), Campo("vd-pn", "Nome do titular", h("input", { value: M.nome, onChange: set("nome"), maxLength: 120 })), rodape("Salvar Pix", () => fazer(() => rpc("vendas_config_gravar", { p_chave: M.chave, p_nome: M.nome }), "Pix salvo.")));
+      if (M.t === "doc") return h(Modal, { titulo: M.p.numero + ", versão " + M.p.versao, largo: 1, fechar }, h(Documento, { p: M.p }), rodape(null, null, { sair: "Fechar" }));
+      if (M.t === "cancelar") return h(Modal, { titulo: "Cancelar proposta", fechar }, h("p", null, M.p.numero + " fica guardada no histórico, e o link para de mostrar o conteúdo."), rodape("Cancelar proposta", () => fazer(() => rpc("proposta_cancelar", { p_id: M.p.id }), "Proposta cancelada."), { sair: "Manter proposta" }));
+      if (M.t === "nova") return h(Modal, { titulo: "Proposta para cliente atual", fechar }, Campo("vd-nc", "Cliente", h("select", { value: M.cli, onChange: set("cli") }, h("option", { value: "" }, "Escolha…"), props.clientes.map(c => h("option", { key: c.id, value: c.id }, c.nome)))), rodape("Montar proposta", () => { const c = props.clientes.find(x => x.id === M.cli); if (!c) { setModal(Object.assign({}, M, { erro: "Escolha o cliente." })); return; }
+        const n = N.find(x => x.key === "cliente:" + c.id); setModal(null); setSel("cliente:" + c.id); setEd({ neg: n || { key: "cliente:" + c.id, tipo: "cliente", id: c.id, nome: c.nome, contato: "", telefone: c.contato || "", contexto: "" } }); }));
+      return null;
+    }
+
+    const ABAS = [["hoje", "Hoje"], ["negocios", "Negócios"], ["propostas", "Propostas"], ["cobrancas", "Cobranças"]];
+    let corpo;
+    const alvo = ed && (ed.neg || neg);
+    if (alvo) corpo = h(Editor, { key: "ed" + (ed.base ? ed.base.id : "novo"), neg: alvo, base: ed.base, revisar: ed.revisar, voltar: () => { setEd(null); if (ed.neg && !neg) setSel(null); },
+      salvo: async id => { const d = await ler(); props.reload(); setEd(null); const p = id && d && d.propostas.find(x => x.id === id); if (p) setModal({ t: "link", n: alvo, p }); else setAviso("Rascunho salvo."); } });
+    else if (neg) { const e = neg.est, p = neg.prop, vis = tudo ? neg.cobr : neg.cobr.filter(c => c.status === "paga" || c.vence_em <= somaDias(H, 62)).slice(-6);
+      corpo = h("div", null, h("button", { className: "vd-voltar", onClick: () => { setSel(null); setTudo(false); } }, "← Voltar para " + ABAS.find(a => a[0] === aba)[1]),
+        topo("VENDAS", neg.nome, [neg.contato !== neg.nome && neg.contato, neg.telefone].filter(Boolean).join(", "), Pill(e)),
+        h("ol", { className: "vd-trilha" }, PASSOS.map((t, i) => h("li", { key: t, className: i < e.feitos ? "ok" : i === e.feitos ? "aq" : "", "aria-current": i === e.feitos ? "step" : null }, h("i", { "aria-hidden": true }, i < e.feitos ? "✓" : ""), t))),
+        h("div", { className: "ip-card vd-prox" }, h("div", null, h("h2", null, e.h), h("p", null, e.d)), h("div", { className: "vd-acoes" }, acoes(neg))),
+        h("div", { className: "vd-duas" }, h("div", { className: "vd-col" },
+          p ? h("section", { className: "ip-card vd-sec" }, h("h2", null, p.numero + ", versão " + p.versao), h("dl", null, h("dt", null, "Serviço"), h("dd", null, p.titulo), p.implantacao > 0 ? [h("dt", { key: 1 }, "Implantação"), h("dd", { key: 2 }, implFinal(p) > 0 ? money(implFinal(p)) : "Cortesia (isento)")] : null, p.mensal > 0 ? [h("dt", { key: 3 }, "Mensalidade"), h("dd", { key: 4 }, money(p.mensal) + ", " + p.meses + " meses")] : null, p.aceita_em ? [h("dt", { key: 5 }, "Aceite"), h("dd", { key: 6 }, p.aceita_por + ", " + quando(p.aceita_em) + (p.aceita_via === "link" ? ", pelo link" : ", registrado por você"))] : null),
+            h("div", { className: "vd-acoes" }, Btn("Ver documento", () => setModal({ t: "doc", p })), p.token && p.status !== "ajuste" ? Btn("Copiar link", () => copiar(URL_PROPOSTA + "#" + p.token)) : null, p.status === "enviada" && p.valida_ate >= H ? Btn("Registrar aceite", () => setModal({ t: "aceite", p, nome: p.contato || "" })) : null, p.status === "enviada" && p.valida_ate >= H ? Btn("Nova versão", () => setEd({ base: p, revisar: true })) : null, ["rascunho", "enviada", "ajuste"].includes(p.status) ? Btn("Cancelar proposta", () => setModal({ t: "cancelar", p })) : null, p.status === "aceita" && neg.cobr.length && e.ordem < 10 ? Btn("Nova proposta", () => setEd({})) : null)) : null,
+          neg.cobr.length ? h("section", { className: "ip-card vd-sec" }, h("h2", null, "Cobranças"), h(Cobrancas, { lista: vis, acao: acaoCobr }), neg.cobr.length > vis.length || tudo ? h("button", { className: "vd-voltar", onClick: () => setTudo(!tudo) }, tudo ? "Mostrar menos" : "Ver todas as " + neg.cobr.length) : null) : null,
+          h("section", { className: "ip-card vd-sec" }, h("h2", null, "Histórico"), neg.eventos.length ? h("ul", { className: "vd-hist" }, neg.eventos.slice(0, 30).map((x, i) => h("li", { key: i }, x.texto, h("small", null, quando(x.quando))))) : h("p", { className: "ip-muted" }, "Os próximos passos aparecem aqui."))),
+          h("section", { className: "ip-card vd-sec" }, h("h2", null, "Dados"), h("dl", null, h("dt", null, "Chegou por"), h("dd", null, neg.fonte), neg.etapa ? [h("dt", { key: 1 }, neg.tipo === "lead" ? "Etapa no Leads" : "Etapa na Prospecção"), h("dd", { key: 2 }, neg.etapa)] : null), neg.contexto ? h("p", { className: "pre" }, neg.contexto) : null, neg.tipo === "lead" ? h("a", { className: "vd-voltar", href: "https://inpersonaltec.com.br/leads/", target: "_blank", rel: "noopener" }, "Abrir o Gerenciador de Leads") : null))); }
+    else {
+      const faz = N.filter(n => n.est.ordem < 9).sort((a, b) => a.est.ordem - b.est.ordem), esp = N.filter(n => n.est.ordem === 9), mes = H.slice(0, 7);
+      const ab = cobr.filter(c => c.status === "aberta"), atr = ab.filter(c => c.vence_em < H), prox = ab.filter(c => c.vence_em >= H && c.vence_em <= somaDias(H, 31)), pagas = cobr.filter(c => c.status === "paga").sort((a, b) => b.pago_em.localeCompare(a.pago_em));
+      const t = busca.trim().toLowerCase(), acha = n => !t || [n.nome, n.contato, n.telefone, n.fonte].join(" ").toLowerCase().includes(t);
+      const barra = h("input", { className: "ip-input vd-busca", type: "search", "aria-label": "Buscar", placeholder: "Buscar por nome, contato ou origem", value: busca, onChange: e => setBusca(e.target.value) });
+      corpo = h("div", null, topo("COMERCIAL", "Vendas", "Do lead à cobrança, numa ficha só.", Btn("Proposta para cliente atual", () => setModal({ t: "nova", cli: "" }), { p: 1 })),
+        h("div", { className: "vd-abas", role: "tablist" }, ABAS.map(a => h("button", { key: a[0], role: "tab", "aria-selected": aba === a[0], onClick: () => setAba(a[0]) }, a[1], a[0] === "hoje" && faz.length ? h("i", null, faz.length) : null))),
+        aba === "hoje" ? h("div", { className: "vd-col" },
+          h("div", { className: "ip-card vd-nums" }, [["Recebido neste mês", soma(pagas.filter(c => !c.sem && c.pago_em.slice(0, 7) === mes))], ["A receber em 31 dias", soma(prox)], ["Em atraso", soma(atr), atr.length && COR.bad], ["Por mês, em propostas abertas", N.reduce((s, n) => s + (n.prop && n.prop.status === "enviada" ? Number(n.prop.mensal) : 0), 0)]].map(x => h("div", { key: x[0] }, h("b", { style: x[2] ? { color: x[2] } : null }, money(x[1])), h("span", null, x[0])))),
+          h("h2", { className: "vd-h2" }, "Depende de você (" + faz.length + ")"), faz.length ? h("div", { className: "ip-card vd-lista" }, faz.map(linha)) : Vazio("Tudo feito por hoje."),
+          esp.length ? [h("h2", { key: 1, className: "vd-h2" }, "Aguardando o cliente (" + esp.length + ")"), h("div", { key: 2, className: "ip-card vd-lista" }, esp.map(linha))] : null)
+        : aba === "negocios" ? h("div", null, barra, PASSOS.concat("Em dia").map((nome, i) => { const a = N.filter(acha).filter(n => i === 5 ? n.est.feitos === 5 : n.est.feitos < 5 && (i === 4 ? n.est.feitos === 4 : i === 0 ? n.est.t === "Novo" : i === 1 ? n.est.t === "Em conversa" : i === 2 ? n.est.feitos === 2 && n.est.t !== "Em conversa" : n.est.feitos === 3)); return a.length ? h("section", { key: nome }, h("h2", { className: "vd-h2" }, ["Primeiro contato", "Em conversa", "Proposta em preparo", "Aguardando aceite", "Cobrança", "Em dia"][i] + " (" + a.length + ")"), h("div", { className: "ip-card vd-lista" }, a.map(linha))) : null; }), N.some(acha) ? null : Vazio("Nenhum negócio com essa busca."))
+        : aba === "propostas" ? (D.propostas.length ? h("div", { className: "ip-card vd-lista" }, D.propostas.filter(p => p.status !== "substituida").map(p => { const st = { rascunho: ["Rascunho", COR.warn], enviada: p.valida_ate < H ? ["Vencida", COR.warn] : ["Enviada", COR.info], ajuste: ["Pediu ajuste", COR.warn], aceita: ["Aceita", COR.ok], cancelada: ["Cancelada", COR.nada] }[p.status];
+            return h("div", { className: "vd-it", key: p.id }, h("div", { className: "tx" }, h("button", { className: "vd-nome", onClick: () => setSel(p.origem_tipo + ":" + p.origem_id) }, p.cliente_nome), h("small", null, p.numero + ", versão " + p.versao + ". " + (p.mensal > 0 ? money(p.mensal) + " por mês" : money(implFinal(p))))), h("div", { className: "fim" }, Pill({ t: st[0], cor: st[1] }), Btn("Ver documento", () => setModal({ t: "doc", p })))); })) : Vazio("Sua primeira proposta aparece aqui. Abra um negócio e toque em Montar proposta."))
+        : h("div", { className: "vd-col" }, h("div", { className: "ip-card vd-pix" }, h("div", null, h("b", null, "Meu Pix"), h("small", null, D.config.pix_chave ? D.config.pix_chave + (D.config.pix_nome ? ", " + D.config.pix_nome : "") : "Cadastre para ele entrar nas mensagens de cobrança.")), Btn(D.config.pix_chave ? "Trocar" : "Cadastrar", () => setModal({ t: "pix", chave: D.config.pix_chave, nome: D.config.pix_nome }), { p: !D.config.pix_chave })),
+          [["Em atraso", atr], ["Vencem nos próximos 31 dias", prox], ["Recebidas", pagas.slice(0, 30)]].map(g => g[1].length ? h("section", { key: g[0] }, h("h2", { className: "vd-h2" }, g[0] + ", " + money(soma(g[1]))), h("div", { className: "ip-card" }, h(Cobrancas, { lista: g[1], mostrarNome: 1, acao: acaoCobr }))) : null), cobr.length ? null : Vazio("As cobranças aparecem depois do primeiro aceite.")));
+    }
+    return h("div", { className: "ip-view vd" }, erro ? h("div", { className: "ip-msg err", role: "alert" }, erro) : null, corpo, janela(), noCorpo(h("div", { className: "vd-aviso" + (aviso ? " on" : ""), role: "status" }, aviso)));
+  };
+});
+})();
+
+</script>
+<script>
 /* ============================================================
    Sistema INPERSON — app v1.1 (sem JSX) — "Poderoso Chefão"
    Todos os módulos ativos + Assistente IA + APP(PWA) + AURA
@@ -554,7 +984,7 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
 (function () {
   "use strict";
   var h = React.createElement;
-  var useState = React.useState, useEffect = React.useEffect, useCallback = React.useCallback;
+  var useState = React.useState, useEffect = React.useEffect, useCallback = React.useCallback, useRef = React.useRef;
   var CFG = window.INPERSON_CONFIG || {};
   var L = window.IP_LOGOS || {};
   var sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, {auth:{storage:window.sessionStorage, persistSession:true, autoRefreshToken:true, detectSessionInUrl:false}});
@@ -571,6 +1001,35 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
   function fmtDia(s){ var d=parseD(s); return d? String(d.getDate()).padStart(2,"0"):"–"; }
   function fmtMesAno(s){ var d=parseD(s); return d? MES[d.getMonth()]+" "+d.getFullYear():"sem prazo"; }
   function money(n){ return "R$ "+(Number(n)||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  /* Movimento tasteful (§20) — respeita prefers-reduced-motion */
+  function _prm(){ try{ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches); }catch(e){ return false; } }
+  /* Num — conta até o valor (count-up curto, ease-out). fmt formata (padrão: inteiro). */
+  function Num(props){
+    var to=Number(props.value)||0, dur=props.dur||700, fmt=props.fmt||function(n){return String(Math.round(n));};
+    var reduce=_prm();
+    var st=useState(reduce?to:0), val=st[0], setVal=st[1];
+    var prev=useRef(reduce?to:0);
+    useEffect(function(){
+      var from=prev.current, end=to;
+      if(_prm()||from===end){ prev.current=end; setVal(end); return; }
+      var t0=null,raf;
+      function step(ts){ if(t0===null) t0=ts; var pr=Math.min(1,(ts-t0)/dur); var e=1-Math.pow(1-pr,3); setVal(from+(end-from)*e);
+        if(pr<1){ raf=requestAnimationFrame(step); } else { prev.current=end; setVal(end); } }
+      raf=requestAnimationFrame(step);
+      return function(){ if(raf) cancelAnimationFrame(raf); prev.current=end; };
+    },[to]);
+    return fmt(val);
+  }
+  /* CatBar — barra de proporção que "enche ao carregar" (transform scaleX). reduced-motion → cheia direto. */
+  function CatBar(props){
+    var max=Number(props.max)||0, valor=Number(props.valor)||0;
+    var pct=max>0 ? Math.max(0.03, valor/max) : 0;
+    var st=useState(_prm()?pct:0), w=st[0], setW=st[1];
+    useEffect(function(){ if(_prm()){ setW(pct); return; } var raf=requestAnimationFrame(function(){ setW(pct); }); return function(){ cancelAnimationFrame(raf); }; },[pct]);
+    return div({className:"ip-catbar"},
+      div({className:"ip-catbar-top"}, span({className:"nm"},props.nome), strong({className:"vl"},(props.fmt||money)(valor))),
+      div({className:"ip-catbar-track"}, div({className:"ip-catbar-fill",style:{transform:"scaleX("+w+")",background:props.cor||"var(--ip-accent)"}})));
+  }
   var CAT_COR={token:"#D9A441",contrato:"#9B8CFF",dominio:"#74B0D8",licenca:"#74B0D8",prazo:"#D9655B",nota:"#8FA3BE",credencial:"#D9A441"};
   var STATUS_LABEL={no_ar:"No ar",desenvolvimento:"Em desenvolvimento",planejado:"Planejado",manutencao:"Manutenção",ativo:"Ativo",prospect:"Prospect",pausado:"Pausado"};
 
@@ -715,9 +1174,9 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
     var ativos=registros.filter(function(r){return r.status!=="concluido"&&r.status!=="arquivado";}).length;
     var venc60=registros.filter(function(r){var d=diasAte(r.vence_em);return d!==null&&d<=60;});
     var proximos=registros.filter(function(r){return r.vence_em;}).slice().sort(function(a,b){return parseD(a.vence_em)-parseD(b.vence_em);}).slice(0,5);
-    var mrr=lancamentos.filter(function(l){return l.tipo==="receita"&&l.recorrente;}).reduce(function(s,l){return s+Number(l.valor||0);},0);
+    var mrr=lancamentos.filter(function(l){return l.tipo==="receita"&&l.recorrente;}).reduce(function(s,l){return s+Number(l.valor||0);},props.contratado||0);
     var primeiro=(perfil&&perfil.nome?perfil.nome.split(" ")[0]:"Isaac");
-    var kpi=function(v,l,cor){ return div({className:"ip-card ip-kpi"}, div({className:"v",style:cor?{color:cor,WebkitTextFillColor:cor}:null},v), div({className:"l"},l)); };
+    var kpi=function(v,l,cor,fmt){ return div({className:"ip-card ip-kpi"}, div({className:"v",style:cor?{color:cor,WebkitTextFillColor:cor}:null}, h(Num,{value:v,fmt:fmt})), div({className:"l"},l)); };
     return div({className:"ip-view"},
       topo("INPERSON · COCKPIT","Olá, "+primeiro,"Visão geral — "+new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})),
       div({className:"ip-card",style:{padding:"18px 20px",marginBottom:18,border:"1px solid rgba(116,176,216,.35)",background:"linear-gradient(135deg,rgba(116,176,216,.12),rgba(255,255,255,.02))"}},
@@ -730,7 +1189,7 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
         kpi(noAr,"Sistemas no ar",null),
         kpi(clientes.length,"Clientes",null),
         kpi(ativos,"Registros ativos",null),
-        kpi(mrr?money(mrr):"R$ 0,00","Receita recorrente (MRR)", mrr?"var(--ip-ok)":null)),
+        kpi(mrr,"Receita recorrente (MRR)", mrr?"var(--ip-ok)":null, money)),
       div({className:"ip-dash2",style:{display:"grid",gridTemplateColumns:"1.35fr 1fr",gap:18}},
         div({className:"ip-card",style:{padding:20}},
           div({style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}},
@@ -1047,7 +1506,7 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
       var op=editing?sb.from("clientes").update(f).eq("id",c0.id):sb.from("clientes").insert(f);
       op.then(function(r){ if(r&&r.error) throw r.error; props.onSaved(); }).catch(function(x){ setErr(x.message||String(x)); setBusy(false); }); }
     function excluir(){ if(!editing) return; if(!window.confirm("Excluir o cliente \""+(c0.nome||"")+"\"? Esta ação não pode ser desfeita.")) return; setBusy(true); setErr(null);
-      sb.from("clientes").delete().eq("id",c0.id).then(function(r){ if(r&&r.error){ setErr(r.error.message); setBusy(false); return; } props.onSaved(); }); }
+      sb.from("clientes").delete().eq("id",c0.id).then(function(r){ if(r&&r.error){ setErr(/propostas_cliente|cobrancas_cliente/.test(r.error.message)?"Este cliente tem propostas ou cobranças em Vendas e fica guardado.":r.error.message); setBusy(false); return; } props.onSaved(); }); }
     var campo=function(lbl,node){ return div(null,label({className:"ip-label"},lbl),node); };
     return div({className:"ip-modal-bg",onClick:props.onClose},
       form({className:"ip-card ip-modal",onClick:function(e){e.stopPropagation();},onSubmit:salvar},
@@ -1074,17 +1533,17 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
     var s3=useState(false),novo=s3[0],setNovo=s3[1];
     var rec=lanc.filter(function(l){return l.tipo==="receita";}).reduce(function(s,l){return s+Number(l.valor||0);},0);
     var desp=lanc.filter(function(l){return l.tipo==="despesa";}).reduce(function(s,l){return s+Number(l.valor||0);},0);
-    var mrr=lanc.filter(function(l){return l.tipo==="receita"&&l.recorrente;}).reduce(function(s,l){return s+Number(l.valor||0);},0);
-    var kpi=function(v,l,cor){ return div({className:"ip-card ip-kpi"}, div({className:"v",style:cor?{color:cor,WebkitTextFillColor:cor}:null},v), div({className:"l"},l)); };
+    var mrr=lanc.filter(function(l){return l.tipo==="receita"&&l.recorrente;}).reduce(function(s,l){return s+Number(l.valor||0);},props.contratado||0);
+    var kpi=function(v,l,cor,fmt){ return div({className:"ip-card ip-kpi"}, div({className:"v",style:cor?{color:cor,WebkitTextFillColor:cor}:null}, h(Num,{value:v,fmt:fmt})), div({className:"l"},l)); };
     var ord=lanc.slice().sort(function(a,b){return (b.data_ref||"").localeCompare(a.data_ref||"");});
     return div({className:"ip-view"},
       topo("FINANCEIRO","Financeiro","Receitas, despesas e recorrência (MRR) da INPERSON.",
         button({className:"ip-btn",onClick:function(){setNovo(true);}},"+ Lançamento")),
       div({className:"ip-kpis ip-stagger"},
-        kpi(money(rec),"Receitas","var(--ip-ok)"),
-        kpi(money(desp),"Despesas","var(--ip-danger)"),
-        kpi(money(rec-desp),"Saldo", (rec-desp)>=0?"var(--ip-ok)":"var(--ip-danger)"),
-        kpi(money(mrr),"MRR (recorrente)","var(--ip-accent)")),
+        kpi(rec,"Receitas","var(--ip-ok)",money),
+        kpi(desp,"Despesas","var(--ip-danger)",money),
+        kpi(rec-desp,"Saldo", (rec-desp)>=0?"var(--ip-ok)":"var(--ip-danger)",money),
+        kpi(mrr,"MRR (recorrente)","var(--ip-accent)",money)),
       div({className:"ip-list ip-stagger"},
         ord.length===0 && div({className:"ip-card",style:{padding:20}},p({className:"ip-muted",style:{margin:0}},"Nenhum lançamento ainda. Clique em \"+ Lançamento\".")),
         ord.map(function(l){ return div({key:l.id,className:"ip-card ip-row"},
@@ -1219,7 +1678,7 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
     var lan=lancamentos.filter(function(l){return inPer(l.data_ref);});
     var rec=lan.filter(function(l){return l.tipo==="receita";}).reduce(function(s,l){return s+Number(l.valor||0);},0);
     var desp=lan.filter(function(l){return l.tipo==="despesa";}).reduce(function(s,l){return s+Number(l.valor||0);},0);
-    var mrr=lancamentos.filter(function(l){return l.tipo==="receita"&&l.recorrente;}).reduce(function(s,l){return s+Number(l.valor||0);},0);
+    var mrr=lancamentos.filter(function(l){return l.tipo==="receita"&&l.recorrente;}).reduce(function(s,l){return s+Number(l.valor||0);},props.contratado||0);
     var venc60=registros.filter(function(r){var d=diasAte(r.vence_em);return d!==null&&d<=60&&r.status!=="concluido"&&r.status!=="arquivado";}).length;
     function porCat(tipo){ var m={}; lan.filter(function(l){return l.tipo===tipo;}).forEach(function(l){ var k=l.categoria||"—"; m[k]=(m[k]||0)+Number(l.valor||0); }); return Object.keys(m).map(function(k){return {k:k,v:m[k]};}).sort(function(a,b){return b.v-a.v;}); }
     var catRec=porCat("receita"), catDesp=porCat("despesa");
@@ -1227,7 +1686,7 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
       lan.slice().sort(function(a,b){return (a.data_ref||"").localeCompare(b.data_ref||"");}).forEach(function(l){ rows.push([l.data_ref||"",l.tipo||"",String(l.descricao||"").replace(/[\r\n;]/g," "),l.categoria||"",l.cliente||"",String(l.valor||0).replace(".",","),l.recorrente?"sim":"não"]); });
       var csv=rows.map(function(r){return r.join(";");}).join("\n"); var blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"});
       var u=URL.createObjectURL(blob); var a2=document.createElement("a"); a2.href=u; a2.download="inperson_financeiro_"+per+".csv"; document.body.appendChild(a2); a2.click(); a2.remove(); setTimeout(function(){URL.revokeObjectURL(u);},1500); }
-    var kpi=function(v,l,cor){ return div({className:"ip-card ip-kpi"}, div({className:"v",style:cor?{color:cor,WebkitTextFillColor:cor}:null},v), div({className:"l"},l)); };
+    var kpi=function(v,l,cor,fmt){ return div({className:"ip-card ip-kpi"}, div({className:"v",style:cor?{color:cor,WebkitTextFillColor:cor}:null}, h(Num,{value:v,fmt:fmt})), div({className:"l"},l)); };
     var linhaKV=function(k,kk,v){ return div({key:k,className:"ip-row ip-card",style:{justifyContent:"space-between"}}, span({className:"ip-muted"},kk), strong({style:{fontWeight:400}},v)); };
     var pers=[["mes","Este mês"],["30","30 dias"],["90","90 dias"],["ano","Este ano"],["tudo","Tudo"]];
     var perLabel=({mes:"Este mês","30":"Últimos 30 dias","90":"Últimos 90 dias",ano:"Este ano",tudo:"Período completo"})[per]||per;
@@ -1263,15 +1722,15 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
           button({className:"ip-btn",onClick:function(){setVerRel(true);}},"🖨️ PDF"))),
       div({className:"ip-toolbar"}, div({className:"ip-seg"}, pers.map(function(o){ return button({key:o[0],className:per===o[0]?"on":"",onClick:function(){setPer(o[0]);}},o[1]); }))),
       div({className:"ip-kpis ip-stagger"},
-        kpi(money(rec),"Receitas","var(--ip-ok)"),
-        kpi(money(desp),"Despesas","var(--ip-danger)"),
-        kpi(money(rec-desp),"Saldo",(rec-desp)>=0?"var(--ip-ok)":"var(--ip-danger)"),
-        kpi(money(mrr),"MRR (recorrente)","var(--ip-accent)")),
+        kpi(rec,"Receitas","var(--ip-ok)",money),
+        kpi(desp,"Despesas","var(--ip-danger)",money),
+        kpi(rec-desp,"Saldo",(rec-desp)>=0?"var(--ip-ok)":"var(--ip-danger)",money),
+        kpi(mrr,"MRR (recorrente)","var(--ip-accent)",money)),
       div({style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:18,marginTop:4}},
         div({className:"ip-card",style:{padding:20}}, strong({style:{fontWeight:300,letterSpacing:".5px"}},"Receitas por categoria"),
-          div({className:"ip-list",style:{marginTop:12}}, catRec.length===0?p({className:"ip-muted",style:{margin:0}},"Sem receitas no período."):catRec.map(function(x){ return linhaKV("r-"+x.k,x.k,money(x.v)); }))),
+          div({style:{marginTop:12}}, catRec.length===0?p({className:"ip-muted",style:{margin:0}},"Sem receitas no período."):catRec.map(function(x){ return h(CatBar,{key:"r-"+x.k,nome:x.k,valor:x.v,max:catRec[0].v,cor:"var(--ip-ok)"}); }))),
         div({className:"ip-card",style:{padding:20}}, strong({style:{fontWeight:300,letterSpacing:".5px"}},"Despesas por categoria"),
-          div({className:"ip-list",style:{marginTop:12}}, catDesp.length===0?p({className:"ip-muted",style:{margin:0}},"Sem despesas no período."):catDesp.map(function(x){ return linhaKV("d-"+x.k,x.k,money(x.v)); })))),
+          div({style:{marginTop:12}}, catDesp.length===0?p({className:"ip-muted",style:{margin:0}},"Sem despesas no período."):catDesp.map(function(x){ return h(CatBar,{key:"d-"+x.k,nome:x.k,valor:x.v,max:catDesp[0].v,cor:"var(--ip-danger)"}); })))),
       div({className:"ip-list ip-stagger",style:{marginTop:18}},
         linhaKV("k1","Sistemas no ar", sistemas.filter(function(s){return s.status==="no_ar";}).length+" de "+sistemas.length),
         linhaKV("k2","Clientes ativos", clientes.filter(function(c){return (c.status||"ativo")==="ativo";}).length+" de "+clientes.length),
@@ -2122,6 +2581,7 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
     {id:"projetos",ic:"🧩",nome:"Projetos & Softwares",grupo:"Operação"},
     {id:"clientes",ic:"👥",nome:"Clientes",grupo:"Operação"},
     {id:"docs",ic:"📁",nome:"Documentos",grupo:"Operação"},
+    {id:"vendas",ic:"🤝",nome:"Vendas",admin:true,grupo:"Comercial"},
     {id:"care",ic:"📦",nome:"Planos & Propostas",grupo:"Comercial"},
     {id:"prospeccao",ic:"🎯",nome:"Prospecção",grupo:"Comercial"},
     {id:"financeiro",ic:"💰",nome:"Financeiro",grupo:"Comercial"},
@@ -2450,7 +2910,10 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
   function Versoes(props){
     var versoes=props.versoes||[], reload=props.reload, isAdmin=props.isAdmin;
     var ed=useState(null),edit=ed[0],setEdit=ed[1];
-    var lista=versoes.slice().sort(function(a,b){ return (b.data_ref||"").localeCompare(a.data_ref||"") || (b.criado_em||"").localeCompare(a.criado_em||""); });
+    /* §19 — recente→antiga: data desc, desempate por semver REAL desc (não texto), depois criação. Sem limit. */
+    function _sv(v){ return String(v||"").replace(/[^0-9.]/g,"").split(".").map(function(n){ return parseInt(n,10)||0; }); }
+    function _cmpSv(a,b){ var x=_sv(a),y=_sv(b),n=Math.max(x.length,y.length),i; for(i=0;i<n;i++){ var d=(y[i]||0)-(x[i]||0); if(d) return d; } return 0; }
+    var lista=versoes.slice().sort(function(a,b){ return (b.data_ref||"").localeCompare(a.data_ref||"") || _cmpSv(a.versao,b.versao) || (b.criado_em||"").localeCompare(a.criado_em||""); });
     return div({className:"ip-view"},
       topo("EVOLUÇÃO","Controle de Versão","Histórico de versões e mudanças do Sistema INPERSON.",
         isAdmin?button({className:"ip-btn",onClick:function(){setEdit({});}},"+ Nova versão"):null),
@@ -2663,9 +3126,13 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
         h("button",{className:"ip-umi danger",onClick:p.onSair},"⏻  Sair")):null,
       edit?h(IpProfileEditor,{perfil:perfil,reload:p.reload,onClose:function(){setEdit(false);}}):null);
   }
+  /* Vendas mora em assets/vendas.js; recebe daqui o que os outros módulos já usam. */
+  var Vendas=window.IPVendas({sb:sb,money:money,topo:topo,planos:CARE_PLANOS,logo:function(){ return Logo("hz"); }});
+  var VENDER=(location.search.match(/[?&]vender=((?:lead|oportunidade|cliente)(?::|%3A)[\w-]{1,64})(?:&|$)/)||[])[1]||"";
+  if(VENDER) window.IP_VENDER=decodeURIComponent(VENDER);
   function App(){
     var s0=useState(undefined),sessao=s0[0],setSessao=s0[1];
-    var s1=useState("copiloto"),view=s1[0],setView=s1[1];
+    var s1=useState(VENDER?"vendas":"copiloto"),view=s1[0],setView=s1[1];
     var s2=useState(null),perfil=s2[0],setPerfil=s2[1];
     var s3=useState([]),registros=s3[0],setRegistros=s3[1];
     var s4=useState([]),sistemas=s4[0],setSistemas=s4[1];
@@ -2677,6 +3144,7 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
     var s16=useState([]),oportunidades=s16[0],setOportunidades=s16[1];
     var s18=useState([]),acessos=s18[0],setAcessos=s18[1];
     var s19=useState([]),versoes=s19[0],setVersoes=s19[1];
+    var s20=useState([]),contratos=s20[0],setContratos=s20[1];
     var s6=useState(false),menu=s6[0],setMenu=s6[1];
     var s7=useState(false),upgrade=s7[0],setUpgrade=s7[1];
     var s17=useState(false),aiOpen=s17[0],setAiOpen=s17[1];
@@ -2708,7 +3176,7 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
           sb.from("oportunidades").select("*").order("criado_em",{ascending:false}),
           sb.from("acessos").select("*"),
           sb.from("versoes").select("*")
-        ]).then(function(o){ var _pf=o[0].data; if(_pf&&_pf.ativo===false){ try{alert("Seu acesso foi desativado. Contate o administrador.");}catch(e){} sb.auth.signOut(); return; } setPerfil(_pf); setRegistros(o[1].data||[]); setSistemas(o[2].data||[]); setClientes(o[3].data||[]); setLancamentos(o[4].data||[]); setAnexos(o[5].data||[]); setBriefing((o[6].data&&o[6].data[0])||null); setNotas(o[7].data||[]); setOportunidades(o[8].data||[]); setAcessos(o[9].data||[]); setVersoes(o[10].data||[]); });
+        ]).then(function(o){ var _pf=o[0].data; if(_pf&&_pf.ativo===false){ try{alert("Seu acesso foi desativado. Contate o administrador.");}catch(e){} sb.auth.signOut(); return; } setPerfil(_pf); if(_pf&&_pf.papel==="admin") window.IPVendas.contratos(sb).then(setContratos); setRegistros(o[1].data||[]); setSistemas(o[2].data||[]); setClientes(o[3].data||[]); setLancamentos(o[4].data||[]); setAnexos(o[5].data||[]); setBriefing((o[6].data&&o[6].data[0])||null); setNotas(o[7].data||[]); setOportunidades(o[8].data||[]); setAcessos(o[9].data||[]); setVersoes(o[10].data||[]); });
       });
     },[]);
     useEffect(function(){ if(sessao) carregar(); },[sessao,carregar]);
@@ -2717,8 +3185,9 @@ window.IP_LOGOS={hero:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAn4AAAEsCAY
     if(sessao===undefined) return div({className:"ip-auth"}, h(BgFx), div({className:"ip-rel ip-muted"},"Carregando…"));
     if(!sessao) return h(Auth);
     var isAdmin = perfil && perfil.papel==="admin";
-    var P={registros:registros,sistemas:sistemas,clientes:clientes,lancamentos:lancamentos,anexos:anexos,briefing:briefing,notas:notas,oportunidades:oportunidades,acessos:acessos,versoes:versoes,perfil:perfil,isAdmin:isAdmin,go:setView,reload:carregar};
-    var VIEWS={copiloto:Copiloto,dashboard:Dashboard,assistente:Assistente,agenda:Agenda,notas:Notas,projetos:Projetos,clientes:Clientes,financeiro:Financeiro,docs:Documentos,relatorios:Relatorios,care:Care,prospeccao:Prospeccao,usuarios:UsuariosView,logacessos:RegistroAcessosView,iaconsumo:IAConsumo,agentes:AgentesView,automacoes:Automacoes,acessos:Acessos,versoes:Versoes,ecossistema:Ecossistema,bemestar:Bemestar,config:Configuracoes};
+    var contratado=window.IPVendas.mensal(contratos,lancamentos);
+    var P={contratado:contratado,registros:registros,sistemas:sistemas,clientes:clientes,lancamentos:lancamentos,anexos:anexos,briefing:briefing,notas:notas,oportunidades:oportunidades,acessos:acessos,versoes:versoes,perfil:perfil,isAdmin:isAdmin,go:setView,reload:carregar};
+    var VIEWS={vendas:isAdmin?Vendas:Dashboard,copiloto:Copiloto,dashboard:Dashboard,assistente:Assistente,agenda:Agenda,notas:Notas,projetos:Projetos,clientes:Clientes,financeiro:Financeiro,docs:Documentos,relatorios:Relatorios,care:Care,prospeccao:Prospeccao,usuarios:UsuariosView,logacessos:RegistroAcessosView,iaconsumo:IAConsumo,agentes:AgentesView,automacoes:Automacoes,acessos:Acessos,versoes:Versoes,ecossistema:Ecossistema,bemestar:Bemestar,config:Configuracoes};
     var modulosNav=MODULOS.filter(function(m){ return !m.admin || isAdmin; });
     var body=h(VIEWS[view]||Dashboard, P);
 
